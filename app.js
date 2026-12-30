@@ -66,7 +66,7 @@ const upload = multer({
 // Helper function to upload files to S3
 const uploadToS3 = async (fileBuffer, fileName, contentType) => {
   const uploadParams = {
-    Bucket: 'gfg43-movie-streaming-proj-bucket',
+    Bucket: 'moviebucketsudhanshuvlog',
     Key: fileName,
     Body: fileBuffer,
     ContentType: contentType,
@@ -164,11 +164,7 @@ app.get('/movies/search', (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-if (require.main === module) {
-  app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-  });
-}
-
-module.exports = app; // Export for testing
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+});
 
